@@ -1,0 +1,431 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title></title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title"></h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="mesquite-mocap-documentation"><a class="header" href="#mesquite-mocap-documentation">Mesquite Mocap Documentation</a></h1>
+<h2 id="overview"><a class="header" href="#overview">Overview</a></h2>
+<p>The overall scope of Mesquite Mocap is to make an open-source, low-cost motion capture process using IMU devices and JavaScript. A traditional mocap setup can cost upwards of $100k. Each IMU device starts at $35 dollars. By creating a system of many TTGO T-Watches, we can rig 3D models using motion data. This project is open-source and available for community developers and artists. Anyone can access the code, add to the code, or change it to their needs. All Mesquite Mocap code is under the GNU General Public License.</p>
+<h2 id="application-and-terminology"><a class="header" href="#application-and-terminology">Application and Terminology</a></h2>
+<p>There are multiple applications for this system: understanding movement, extending movement, and mapping movement to name a few. The uses of this system range depending on user-specified projects. The codebase is meant to be flexible enough to incorporate into a wide variety of applications.</p>
+<p>Each Mesquite Mocap system consists of many seeds (the IMU watches) that form a pod (aggregate of watches). When there are systems with multiple mocap suits, then this becomes a tree. Going forward:</p>
+<ul>
+<li><strong>A Seed</strong>: Seed is interchangeable with TTGO T-Watch.</li>
+<li><strong>A Pod</strong>: A pod is interchangeable with an individual's full mocap suit.</li>
+<li><strong>A Tree</strong>: A tree is interchangeable with a system of multiple mocap suits.</li>
+</ul>
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ul>
+<li><a href="terminology.html">Terminology</a></li>
+<li><a href="hardware.html">Hardware</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="setup.html">Setup</a></li>
+<li><a href="software.html">Software</a></li>
+<li><a href="applications.html">Applications</a></li>
+<li><a href="license.html">License</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="terminology"><a class="header" href="#terminology">Terminology</a></h1>
+<p>To understand Mesquite Mocap, it's important to familiarize yourself with the following key terms:</p>
+<ul>
+<li>
+<p><strong>Seed</strong>: Refers to an individual motion capture unit, specifically a TTGO T-Watch equipped with a bno08x chip. Each Seed captures the motion data of a single body part.</p>
+</li>
+<li>
+<p><strong>Pod</strong>: Represents a full motion capture suit, comprising multiple Seeds strategically placed on different body parts to capture comprehensive motion data for an entire person.</p>
+</li>
+<li>
+<p><strong>Tree</strong>: Describes a system involving multiple Pods (full mocap suits) aggregated together. This allows for the simultaneous capture of motion data from several individuals or complex setups.</p>
+</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="hardware"><a class="header" href="#hardware">Hardware</a></h1>
+<h2 id="hardware-specifications"><a class="header" href="#hardware-specifications">Hardware Specifications</a></h2>
+<p>To get started on this project, you need to have the following hardware.</p>
+<ul>
+<li>
+<p><strong>LilyGo TTGO Watch 2019</strong>
+You can purchase this watch from <mcurl name="AliExpress" url="https://www.aliexpress.com/"/> or <mcurl name="Amazon" url="https://www.amazon.com/"/>.</p>
+</li>
+<li>
+<p><strong>bno08x Chip</strong>
+Soldered onto the watch hardware, you will need the bno08x chip added to the watch.
+You can purchase this from <mcurl name="AliExpress" url="https://www.aliexpress.com/"/> or <mcurl name="Amazon" url="https://www.amazon.com/"/>.</p>
+</li>
+<li>
+<p><strong>Raspberry Pi Zero</strong>
+You will need a Raspberry Pi to aggregate the data and push it to the machine running the modeling script.
+You can purchase this from the <mcurl name="Raspberry Pi website" url="https://www.raspberrypi.org/"/>. There are a few links to various purchasing options; you can pick the option that is right for you.</p>
+</li>
+<li>
+<p><strong>Router</strong>
+You will need some basic router to allow the Seeds to push data to the Raspberry Pi for aggregation. Most will work. You can find the soldering guide in our <mcurl name="quickstart page" url="#"/>.
+You can find the soldering guide on the <mcurl name="Quick Start" url="#"/> page.</p>
+</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="system-architecture"><a class="header" href="#system-architecture">System Architecture</a></h1>
+<h2 id="technical-overview"><a class="header" href="#technical-overview">Technical Overview</a></h2>
+<p>This is the high-level overview of the technical implementation of this project.</p>
+<h3 id="architecture-diagram"><a class="header" href="#architecture-diagram">Architecture Diagram</a></h3>
+<p><img src="images/architecture_diagram.png" alt="Architecture Diagram" /></p>
+<p>The breakdown of this system is as follows:</p>
+<ul>
+<li>Seeds (or sensors) are coded in Arduino to: connect to Wifi, connect to a websocket and pass data.</li>
+<li>This data is passed to a router that acts as the server to capture this data.</li>
+<li>Router passes this data to the Raspberry Pi.</li>
+<li>A Raspberry Pi acts as a web socket and reads all the information from the watches and will send information through the serial port for aggregation.</li>
+<li>This data is outputted to the computer via serial, and then using JavaScript, watches are then assigned to their respective limbs (see sample below).</li>
+<li>The model outputs movement.</li>
+</ul>
+<h3 id="pod-structure"><a class="header" href="#pod-structure">Pod Structure</a></h3>
+<ol>
+<li>
+<p><strong>Seeds (TTGO T-Watch)</strong>: Each TTGO T-Watch with a bno08x chip acts as a "Seed." These individual units are responsible for capturing raw inertial data (e.g., acceleration, angular velocity, magnetic field) from a specific body part. They process this raw data into meaningful motion information (e.g., quaternions or Euler angles) and transmit it wirelessly.</p>
+</li>
+<li>
+<p><strong>Pods (Full Mocap Suit)</strong>: A "Pod" is formed by combining multiple Seeds into a complete motion capture suit. The Seeds within a Pod transmit their data to a central point, often a local Wi-Fi network. This aggregation allows for the reconstruction of the full body's movement.</p>
+</li>
+<li>
+<p><strong>Tree (Multiple Suits Aggregation)</strong>: The "Tree" represents the highest level of aggregation, typically managed by a Raspberry Pi. The Raspberry Pi collects data from one or more Pods over the local network. It then processes, synchronizes, and potentially streams this aggregated motion data to other applications or recording software. This architecture ensures scalability and efficient data handling for single or multi-person motion capture scenarios.</p>
+</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="setup-guide"><a class="header" href="#setup-guide">Setup Guide</a></h1>
+<p>Setting up your Mesquite Mocap system involves a few key steps, from hardware preparation to network configuration and software setup. This guide will walk you through the process.</p>
+<h2 id="1-soldering-instructions-for-ttgo-t-watch-and-bno08x"><a class="header" href="#1-soldering-instructions-for-ttgo-t-watch-and-bno08x">1. Soldering Instructions (for TTGO T-Watch and BNO08x)</a></h2>
+<p><em>(Refer to the Mesquite Mocap GitHub repository for detailed visual guides and specific pinout diagrams. This section provides a general overview.)</em></p>
+<p>If your TTGO T-Watch and BNO08x chip are not pre-assembled, you will need to solder them together. Ensure you have basic soldering equipment (soldering iron, solder, flux, desoldering braid if needed) and follow these general steps:</p>
+<ol>
+<li><strong>Identify Pins</strong>: Carefully identify the necessary pins on both the TTGO T-Watch and the BNO08x breakout board (typically I2C communication pins: SDA, SCL, VCC, GND).</li>
+<li><strong>Prepare Wires</strong>: Cut short lengths of thin, insulated wire. Strip a small amount of insulation from each end.</li>
+<li><strong>Tin Wires and Pads</strong>: Apply a small amount of solder to the exposed wire ends and the corresponding pads on both boards. This helps create a strong connection.</li>
+<li><strong>Solder Connections</strong>: Carefully solder each wire from the BNO08x to its corresponding pin on the TTGO T-Watch. Double-check your connections to ensure correct polarity and pin alignment.</li>
+<li><strong>Test Continuity</strong>: After soldering, use a multimeter to test for continuity between the soldered joints and to check for any short circuits.</li>
+</ol>
+<h2 id="2-network-setup"><a class="header" href="#2-network-setup">2. Network Setup</a></h2>
+<p>Mesquite Mocap relies on a local Wi-Fi network for communication between your Seeds (TTGO T-Watches) and the Tree (Raspberry Pi).</p>
+<ol>
+<li><strong>Dedicated Router (Recommended)</strong>: For best performance and to avoid interference with your main home network, it is highly recommended to set up a dedicated Wi-Fi router for your Mesquite Mocap system. This router does not need internet access.</li>
+<li><strong>Configure Router</strong>: Access your router's administration page (usually via a web browser at an IP like <code>192.168.1.1</code> or <code>192.168.0.1</code>).
+<ul>
+<li>Set a unique SSID (network name) and a strong password.</li>
+<li>Note down the router's IP address and subnet mask.</li>
+</ul>
+</li>
+<li><strong>Connect Raspberry Pi</strong>: Connect your Raspberry Pi to this dedicated Wi-Fi network.</li>
+<li><strong>Configure TTGO T-Watches</strong>: The firmware on your TTGO T-Watches will need to be configured with the SSID and password of this network. This is typically done during the firmware flashing process (see Software Usage).</li>
+</ol>
+<h2 id="3-raspberry-pi-aggregation-steps"><a class="header" href="#3-raspberry-pi-aggregation-steps">3. Raspberry Pi Aggregation Steps</a></h2>
+<p>The Raspberry Pi acts as the central hub for collecting and processing data from your Seeds/Pods.</p>
+<ol>
+<li><strong>Install Operating System</strong>: Install a suitable operating system on your Raspberry Pi (e.g., Raspberry Pi OS Lite for a headless setup). You can use Raspberry Pi Imager for this.</li>
+<li><strong>Enable SSH</strong>: For headless operation, enable SSH on your Raspberry Pi to access it remotely from your computer.</li>
+<li><strong>Install Dependencies</strong>: Install necessary software dependencies on the Raspberry Pi. This will typically include Python and any specific libraries required by the Mesquite Mocap aggregation software. <em>(Refer to the Mesquite Mocap GitHub repository for a <code>requirements.txt</code> or similar list of dependencies and installation commands.)</em>
+<pre><code class="language-bash">sudo apt update
+sudo apt install python3 python3-pip
+# Example: pip install required_library
+</code></pre>
+</li>
+<li><strong>Clone Mesquite Mocap Repository</strong>: Clone the Mesquite Mocap repository to your Raspberry Pi:
+<pre><code class="language-bash">git clone https://github.com/your-github-username/mesquite-mocap.git
+cd mesquite-mocap
+</code></pre>
+</li>
+<li><strong>Run Aggregation Software</strong>: Navigate to the appropriate directory within the cloned repository and run the aggregation script. <em>(The exact command will depend on the project's structure, e.g., <code>python3 main.py</code> or <code>node index.js</code>)</em>
+<pre><code class="language-bash"># Example command to start the aggregation server
+python3 path/to/your/aggregation_script.py
+</code></pre>
+</li>
+</ol>
+<p>This setup will create a robust local network for your motion capture system, allowing your Seeds to stream data to the Raspberry Pi for processing and further use.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="software"><a class="header" href="#software">Software</a></h1>
+<h2 id="software-specifications"><a class="header" href="#software-specifications">Software Specifications</a></h2>
+<p>To use this method, you need access to:</p>
+<ul>
+<li><mcurl name="Arduino IDE" url="https://www.arduino.cc/en/software"/> (libraries are covered in the guide)</li>
+<li>Any editor, we recommend Atom</li>
+<li><mcurl name="Node.js" url="https://nodejs.org/en/download/"/> (downloading instructions are in the guide)</li>
+</ul>
+<p>If you're looking for specific <code>README.md</code> files, we have them updated in the <mcurl name="Git Repo" url="https://github.com/Mesquite-Mocap/"/>. The repos you're going to use are:</p>
+<ul>
+<li><mcurl name="pod-mcu-code" url="https://github.com/Mesquite-Mocap/pod-mcu-code"/>: This is the Arduino code for the watch.</li>
+<li><mcurl name="pi-ws-server-to-serial" url="https://github.com/Mesquite-Mocap/pi-ws-server-to-serial"/>: This is the Raspberry Pi code.</li>
+<li><mcurl name="web-client-serial" url="https://github.com/Mesquite-Mocap/web-client-serial"/>: This is the router running the web server.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="applications"><a class="header" href="#applications">Applications</a></h1>
+<p>Mesquite Mocap's low-cost and open-source nature opens up a wide range of applications for motion capture, making it accessible to various fields and creative endeavors. Here are some examples of how the system can be utilized:</p>
+<ol>
+<li>
+<p><strong>Movement Understanding and Analysis</strong>: Researchers, athletes, and physical therapists can use Mesquite Mocap to analyze human movement. This can include studying gait, understanding biomechanics, or assessing rehabilitation progress without the need for expensive lab equipment.</p>
+</li>
+<li>
+<p><strong>Animation and Game Development</strong>: Independent animators and small game studios can leverage Mesquite Mocap for character animation. It provides an affordable way to capture realistic human motion for:</p>
+<ul>
+<li><strong>Character Rigging and Animation</strong>: Quickly generate animation data for 3D characters.</li>
+<li><strong>Pre-visualization</strong>: Create dynamic scene blocking and camera movements.</li>
+<li><strong>Indie Game Prototyping</strong>: Rapidly prototype game mechanics that rely on character movement.</li>
+</ul>
+</li>
+<li>
+<p><strong>Virtual Reality (VR) and Augmented Reality (AR)</strong>: Integrate real-time motion data into VR/AR experiences for:</p>
+<ul>
+<li><strong>Immersive Interactions</strong>: Allow users to control avatars or interact with virtual environments using their own body movements.</li>
+<li><strong>Training Simulations</strong>: Develop realistic training scenarios where physical actions are tracked.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interactive Art Installations</strong>: Artists can use Mesquite Mocap to create interactive installations where audience movement directly influences digital art, soundscapes, or light displays.</p>
+</li>
+<li>
+<p><strong>Robotics and Human-Robot Interaction</strong>: Capture human demonstrations to teach robots new tasks or to study natural human movements for more intuitive human-robot collaboration.</p>
+</li>
+<li>
+<p><strong>Educational Purposes</strong>: Universities and schools can use Mesquite Mocap as an educational tool to teach principles of motion, physics, computer graphics, and robotics in a hands-on, affordable manner.</p>
+</li>
+<li>
+<p><strong>Mapping and Spatial Awareness</strong>: While primarily focused on body motion, the IMU data can also be adapted for basic spatial mapping or understanding relative positions in a localized area.</p>
+</li>
+<li>
+<p><strong>Custom Extensions and Research</strong>: The open-source nature encourages users to extend the system for their specific needs, whether it's integrating with new sensors, developing custom data processing algorithms, or exploring novel applications in various scientific and artistic domains.</p>
+</li>
+</ol>
+<p>The emphasis on low-cost accessibility means that these applications are no longer limited to well-funded institutions but are available to hobbyists, students, and independent creators worldwide.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="licensing-and-contributions"><a class="header" href="#licensing-and-contributions">Licensing and Contributions</a></h1>
+<p>Mesquite Mocap is an open-source project, and its development thrives on community involvement. Understanding its licensing and how to contribute is crucial for anyone looking to use, modify, or extend the system.</p>
+<h2 id="licensing-gnu-general-public-license-gpl"><a class="header" href="#licensing-gnu-general-public-license-gpl">Licensing: GNU General Public License (GPL)</a></h2>
+<p>Mesquite Mocap is licensed under the <strong>GNU General Public License (GPL)</strong>. This means:</p>
+<ul>
+<li><strong>Freedom to Run</strong>: You are free to run the program for any purpose.</li>
+<li><strong>Freedom to Study and Change</strong>: You are free to study how the program works and change it to make it do what you wish. Access to the source code is a precondition for this.</li>
+<li><strong>Freedom to Redistribute</strong>: You are free to redistribute copies, either gratis or for a fee.</li>
+<li><strong>Freedom to Distribute Modified Versions</strong>: You are free to distribute copies of your modified versions to others. By doing this, you can give the whole community the chance to benefit from your changes.</li>
+</ul>
+<p><strong>Key Implication</strong>: Any derivative works or modifications distributed must also be licensed under the GPL. This ensures that Mesquite Mocap, and any improvements made to it, remain free and open for everyone in the community.</p>
+<p>For the full text of the license, please refer to the <code>LICENSE</code> file in the root of the Mesquite Mocap GitHub repository.</p>
+<h2 id="encouraging-community-participation"><a class="header" href="#encouraging-community-participation">Encouraging Community Participation</a></h2>
+<p>We strongly encourage and welcome contributions from the community! Whether you're a developer, hardware enthusiast, artist, or just someone with ideas, your input can help make Mesquite Mocap even better. Here are ways you can contribute:</p>
+<ul>
+<li><strong>Code Contributions</strong>: Submit bug fixes, new features, or improvements to existing code. Please follow the project's coding style and submit pull requests through GitHub.</li>
+<li><strong>Documentation</strong>: Improve existing documentation, create new guides, or translate content into other languages. Clear and comprehensive documentation is vital for the project's accessibility.</li>
+<li><strong>Hardware Designs</strong>: Share improvements to hardware designs, alternative component suggestions, or new sensor integrations.</li>
+<li><strong>Testing and Bug Reporting</strong>: Help identify and report bugs. Provide detailed steps to reproduce issues.</li>
+<li><strong>Ideas and Feedback</strong>: Share your ideas for new features, use cases, or general feedback on the project. Open an issue on GitHub to discuss.</li>
+<li><strong>Community Support</strong>: Help other users by answering questions, sharing your experiences, and providing tips in forums or community channels.</li>
+</ul>
+<p>By contributing, you not only help improve Mesquite Mocap but also become part of a growing community dedicated to making motion capture technology more accessible and open-source.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
